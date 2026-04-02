@@ -1,0 +1,13 @@
+{
+  "name": "dev-typing-test",
+  "version": "1.0.0",
+  "description": "A web-based typing test for software engineers",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

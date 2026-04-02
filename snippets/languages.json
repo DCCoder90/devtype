@@ -1,0 +1,6 @@
+[
+  { "id": "python",     "name": "Python",    "extension": ".py", "color": "#3572A5" },
+  { "id": "javascript", "name": "JavaScript","extension": ".js", "color": "#c8b400" },
+  { "id": "golang",     "name": "Go",        "extension": ".go", "color": "#00ADD8" },
+  { "id": "csharp",     "name": "C# (.NET)", "extension": ".cs", "color": "#512BD4" }
+]

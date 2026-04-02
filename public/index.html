@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dev.type — Typing Test for Software Engineers</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       SCREEN: Language Selection
+  ============================================================ -->
+  <div id="screen-select" class="screen active">
+    <header class="app-header">
+      <div class="logo">dev<span class="accent">.type</span></div>
+      <button class="theme-toggle btn-icon" aria-label="Toggle theme"></button>
+    </header>
+    <main class="select-main">
+      <p class="tagline">A typing test built for software engineers</p>
+      <div id="language-grid" class="language-grid"></div>
+    </main>
+  </div>
+
+  <!-- ============================================================
+       SCREEN: Typing Test
+  ============================================================ -->
+  <div id="screen-test" class="screen">
+    <header class="test-header">
+      <button id="back-btn" class="btn-text">&larr; Languages</button>
+      <span id="lang-badge" class="lang-badge"></span>
+      <button id="stats-toggle" class="btn-icon" aria-label="Toggle stats visibility"></button>
+      <button class="theme-toggle btn-icon" aria-label="Toggle theme"></button>
+    </header>
+
+    <div class="test-layout">
+      <!-- Stats bar -->
+      <div class="stats-bar">
+        <div class="stat">
+          <div class="stat-value timer-value" id="timer">60</div>
+          <div class="stat-label">seconds</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-value" id="live-wpm">--</div>
+          <div class="stat-label">WPM</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="live-cpm">--</div>
+          <div class="stat-label">CPM</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="live-spm">--</div>
+          <div class="stat-label">SPM</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="live-accuracy">--%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+      </div>
+
+      <!-- Code editor -->
+      <div class="code-editor" id="code-editor">
+        <div class="editor-titlebar">
+          <div class="editor-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="editor-filename" id="editor-filename">snippet</span>
+          <div class="editor-titlebar-spacer"></div>
+        </div>
+        <div class="editor-body">
+          <div class="line-numbers" id="line-numbers" aria-hidden="true"></div>
+          <div class="editor-separator"></div>
+          <div class="editor-content" id="editor-content">
+            <code id="code-display" class="code-display"></code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Start overlay — sits over the editor until user clicks Start -->
+      <div id="start-overlay" class="start-overlay">
+        <div class="start-card">
+          <h2>Ready to type?</h2>
+          <p>Click <strong>Start</strong>, then type the code shown in the editor.<br>
+             The 60-second timer begins with your first keystroke.</p>
+          <button id="start-btn" class="btn-primary">Start Test</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN: Results
+  ============================================================ -->
+  <div id="screen-results" class="screen">
+    <header class="app-header">
+      <div class="logo">dev<span class="accent">.type</span></div>
+      <button class="theme-toggle btn-icon" aria-label="Toggle theme"></button>
+    </header>
+    <main class="results-main">
+      <h2 class="results-title">Test Complete</h2>
+      <div class="results-grid">
+        <div class="result-card primary">
+          <div class="result-value" id="result-wpm">0</div>
+          <div class="result-label">Words per Minute</div>
+        </div>
+        <div class="result-card primary">
+          <div class="result-value" id="result-cpm">0</div>
+          <div class="result-label">Chars per Minute</div>
+        </div>
+        <div class="result-card primary">
+          <div class="result-value" id="result-spm">0</div>
+          <div class="result-label">Symbols per Minute</div>
+        </div>
+        <div class="result-card primary">
+          <div class="result-value" id="result-accuracy">0%</div>
+          <div class="result-label">Accuracy</div>
+        </div>
+        <div class="result-card">
+          <div class="result-value" id="result-chars">0</div>
+          <div class="result-label">Correct Chars</div>
+        </div>
+        <div class="result-card">
+          <div class="result-value" id="result-errors">0</div>
+          <div class="result-label">Errors</div>
+        </div>
+      </div>
+      <div class="results-actions">
+        <button id="try-again-btn" class="btn-primary">Try Again</button>
+        <button id="choose-lang-btn" class="btn-secondary">Choose Language</button>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
